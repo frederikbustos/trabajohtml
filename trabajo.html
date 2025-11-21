@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dead Landz Completo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/capture-it" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            /* LÍNEA 24: FONDO GENERAL - REEMPLAZA 'imagen/fondo-general.jpg' CON TU IMAGEN */
+            background-image: url('https://thumbs2.imgbox.com/49/c9/zMIwjZnG_t.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: rgba(20, 15, 10, 0.85);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-link {
+            color: #d8b892 !important;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 10px 20px !important;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover {
+            color: #ffd09c !important;
+            transform: scale(1.12);
+        }
+
+        .nav-link.active {
+            color: #ff4d4d !important;
+            transform: scale(1.15);
+        }
+
+        .logo-central {
+            font-size: 35px;
+            font-weight: 900;
+            color: #e5c093;
+        }
+
+        .btn-usuario {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 8px 18px;
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            color: white;
+            font-weight: 700;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 15px rgba(192, 57, 43, 0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-usuario:hover {
+            background: linear-gradient(45deg, #a93226, #c0392b);
+            box-shadow: 0 0 20px rgba(192, 57, 43, 0.7);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .dropdown-menu {
+            background: rgba(20, 15, 10, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .dropdown-item {
+            color: #d8b892;
+            font-weight: 600;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd09c;
+            transform: translateX(5px);
+        }
+
+        .dropdown-toggle::after {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+header {
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+header video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: 0;
+    object-fit: cover;
+}
+
+
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+header .container {
+    position: relative;
+    z-index: 2;
+    margin-top: 150px;
+}
+
+        .logo-deadlandz {
+            width: 200px;
+            margin-bottom: 120px;
+            user-select: none;
+        }
+
+        .btn-reserva {
+            padding: 18px 50px;
+            font-size: 24px;
+            font-weight: 800;
+            background: rgba(122, 78, 44, 0.35);
+            border: 2px solid rgba(181, 140, 92, 0.5);
+            border-radius: 12px;
+            color: #d8b892;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            top: -150px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reserva:hover {
+            background: rgba(122, 78, 44, 0.5);
+            color: #ffd09c;
+            transform: scale(1.05);
+        }
+
+        .user-icon {
+            font-size: 28px;
+            color: #d8b892;
+            margin-bottom: 10px;
+            display: block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-icon:hover {
+            color: #ffd09c;
+            transform: scale(1.1);
+        }
+
+        .caja-historia {
+            position: relative;
+            padding: 40px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.65);
+            text-align: left;
+        }
+
+        #historia h1 {
+            color: #fff;
+            font-family: 'Capture it', sans-serif;
+        }
+
+        .image-menu-overlay {
+            position: absolute;
+            bottom: 20px;
+            width: 120%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            padding: 10px 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 12px;
+        }
+
+        .plataforma-logo {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0.8);
+            transition: transform 0.3s, filter 0.3s;
+        }
+
+        .plataforma-logo:hover {
+            transform: scale(1.1);
+            filter: brightness(1);
+        }
+
+        .footer-menu-overlay {
+            width: 120%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            padding: 10px 0;
+            border-radius: 12px;
+            margin: 30px auto;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-content {
+            background: rgba(20, 15, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #d8b892;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            font-family: 'Capture it', sans-serif;
+            font-size: 1.8rem;
+            color: #e5c093;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .form-control {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 6px;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: #c0392b;
+            color: #fff;
+            box-shadow: 0 0 0 0.25rem rgba(192, 57, 43, 0.25);
+        }
+
+        .form-label {
+            color: #d8b892;
+            font-weight: 600;
+        }
+
+        .btn-form {
+            background: #c0392b;
+            color: white;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 0;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-form:hover {
+            background: #a93226;
+        }
+
+        .form-switch {
+            padding-left: 2.5em;
+        }
+
+        .form-check-input:checked {
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        .form-switch .form-check-input {
+            width: 3em;
+            margin-left: -2.5em;
+        }
+
+        .form-check-label {
+            color: #d8b892;
+        }
+
+        .form-text {
+            color: #aaa;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .auth-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-btn.crear-cuenta {
+            background: #c0392b;
+            color: white;
+        }
+        
+        .auth-btn.crear-cuenta:hover {
+            background: #a93226;
+        }
+        
+        .auth-btn.iniciar-sesion {
+            background: rgba(255, 255, 255, 0.1);
+            color: #d8b892;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .auth-btn.iniciar-sesion:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .perfil-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #d8b892;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .perfil-avatar:hover {
+            border-color: #ffd09c;
+            transform: scale(1.05);
+        }
+
+        .perfil-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cambiar-foto {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .perfil-avatar:hover .cambiar-foto {
+            opacity: 1;
+        }
+
+        .opcion-perfil {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #d8b892;
+        }
+
+        .opcion-perfil:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd09c;
+        }
+
+        .opcion-perfil i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .btn-cerrar-sesion {
+            background: rgba(192, 57, 43, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(192, 57, 43, 0.5);
+            padding: 10px;
+            border-radius: 6px;
+            width: 100%;
+            margin-top: 15px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cerrar-sesion:hover {
+            background: rgba(192, 57, 43, 0.4);
+            color: #ff6b6b;
+        }
+
+        .btn-compra {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            margin-top: 10px;
+            background: #c0392b;
+            color: white;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-compra:hover {
+            background: #a93226;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        .btn-compra:active {
+            transform: translateY(0);
+        }
+
+        .btn-compra::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .btn-compra:active::after {
+            width: 100px;
+            height: 100px;
+        }
+
+        .btn-compra-bloqueado {
+            background: #6c757d !important;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .btn-compra-bloqueado:hover {
+            background: #5a6268 !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-compra-bloqueado::before {
+            content: "🔒";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .modal-compra .modal-content {
+            background: rgba(20, 15, 10, 0.98);
+            border: 2px solid #c0392b;
+        }
+
+        .modal-compra .modal-header {
+            border-bottom: 2px solid #c0392b;
+        }
+
+        .modal-compra .modal-title {
+            color: #ffd09c;
+        }
+
+        .info-compra {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .info-compra p {
+            margin: 5px 0;
+            color: #d8b892;
+        }
+
+        .precio-destacado {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd09c;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .plataforma-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            margin: 20px 0;
+        }
+
+        .plataforma-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .plataforma-item:hover {
+            transform: scale(1.1);
+        }
+
+        .plataforma-imagen {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            filter: brightness(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .plataforma-imagen:hover {
+            transform: scale(1.1);
+            filter: brightness(1);
+        }
+
+        .plataforma-nombre {
+            color: #d8b892;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .file-input-container {
+            position: relative;
+            margin: 15px 0;
+        }
+
+        .file-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 10px 15px;
+            background: rgba(192, 57, 43, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(192, 57, 43, 0.5);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            background: rgba(192, 57, 43, 0.4);
+            color: #ff6b6b;
+        }
+
+        .preview-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            border: 2px solid #d8b892;
+            margin: 10px auto;
+            display: none;
+        }
+
+        .seccion-video {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Inicialmente invisible */
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* Permite hacer clic a trav��s del overlay */
+}
+
+.video-container:hover .video-overlay {
+    opacity: 1; /* Visible cuando el mouse est�� sobre el video */
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    background: rgba(192, 57, 43, 0.8);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto; /* Permite hacer clic en el bot��n */
+}
+
+.play-button:hover {
+    background: rgba(192, 57, 43, 1);
+    transform: scale(1.1);
+}
+        .seccion-visuales {
+            padding: 90px 0;
+            background: #0d0d0d;
+            color: #fff;
+        }
+
+        .galeria-visuales {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .item-visual {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .item-visual:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .item-visual img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .info-visual {
+            padding: 20px;
+        }
+
+        .info-visual h4 {
+            font-family: 'Capture it';
+            margin-bottom: 10px;
+            color: #ffd09c;
+        }
+
+        .info-visual p {
+            color: #dcdcdc;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .btn-reserva {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-reserva:hover {
+            background: linear-gradient(45deg, #a93226, #c0392b);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192, 57, 43, 0.6);
+            color: #ffd09c;
+        }
+
+        .btn-reserva:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-reserva i {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-reserva:hover i {
+            transform: scale(1.2);
+        }
+
+        .btn-reserva-header {
+            margin-top: 30px;
+            z-index: 10;
+            position: relative;
+        }
+
+        @media (max-width: 991px) {
+            .logo-deadlandz {
+                width: 260px;
+            }
+            header {
+                height: 640px;
+            }
+            .image-menu-overlay {
+                gap: 25px;
+                bottom: 80px;
+            }
+            .footer-menu-overlay {
+                gap: 25px;
+            }
+            .plataforma-logo {
+                height: 35px;
+            }
+            .user-icon {
+                font-size: 24px;
+            }
+            .boton-led {
+                font-size: 20px;
+                padding: 15px 40px;
+            }
+            .auth-buttons {
+                flex-direction: column;
+            }
+            .plataforma-container {
+                gap: 25px;
+            }
+            .plataforma-imagen {
+                width: 50px;
+                height: 50px;
+            }
+            .perfil-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            .play-button {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            .galeria-visuales {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .btn-reserva {
+                font-size: 18px;
+                padding: 14px 28px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .user-icon {
+                font-size: 20px;
+            }
+            .boton-led {
+                font-size: 18px;
+                padding: 12px 30px;
+            }
+            .plataforma-container {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+            .plataforma-imagen {
+                width: 40px;
+                height: 40px;
+            }
+            .plataforma-nombre {
+                font-size: 12px;
+            }
+            .perfil-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            .plataforma-logo {
+                height: 25px;
+            }
+            .play-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            .image-menu-overlay {
+                gap: 15px;
+            }
+            .footer-menu-overlay {
+                gap: 15px;
+            }
+            .galeria-visuales {
+                grid-template-columns: 1fr;
+            }
+            .btn-reserva {
+                font-size: 16px;
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <button class="btn-usuario" id="btnUsuario">
+                <i class="fas fa-user"></i>
+                <span id="nombreUsuario">Iniciar Sesión</span>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuCenter">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="menuCenter">
+                <ul class="navbar-nav d-flex align-items-center gap-4">
+                    <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Historia
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#historia">Historia</a></li>
+                            <li><a class="dropdown-item" href="#trailer">Tráiler</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#armamento">Armamento</a></li>
+                    <span class="logo-central">DEAD LAND Z</span>
+                    <li class="nav-item"><a class="nav-link" href="#personajes">Personajes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tienda">Tienda</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Mapa
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#mapa">Mapa</a></li>
+                            <li><a class="dropdown-item" href="#visuales">Visuales</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">Unete a Dead Landz</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3 form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleForm">
+                        <label class="form-check-label" for="toggleForm">
+                            <span id="toggleText">¿Ya tienes cuenta? Inicia sesión</span>
+                        </label>
+                    </div>
+                    
+                    <form id="authForm">
+                        <div id="registerFields">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Nombre de usuario</label>
+                                <input type="text" class="form-control" id="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="password" required>
+                                <div class="form-text">La contraseña debe tener al menos 8 caracteres.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+                                <input type="password" class="form-control" id="confirmPassword" required>
+                            </div>
+                        </div>
+                        
+                        <div id="loginFields" style="display: none;">
+                            <div class="mb-3">
+                                <label for="loginUsername" class="form-label">Nombre de usuario</label>
+                                <input type="text" class="form-control" id="loginUsername" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Recordarme</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-form" id="submitBtn">Crear cuenta</button>
+                    </form>
+                    
+                    <div class="auth-buttons">
+                        <button class="auth-btn crear-cuenta" id="btnCrearCuenta">Crear Cuenta</button>
+                        <button class="auth-btn iniciar-sesion" id="btnIniciarSesion">Iniciar Sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="perfilModal" tabindex="-1" aria-labelledby="perfilModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="perfilModalLabel">Mi Perfil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="perfil-avatar" id="avatarContainer">
+                        <div id="avatarDefault">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <img id="avatarImage" style="display: none;" alt="Foto de perfil">
+                        <div class="cambiar-foto">Cambiar foto</div>
+                    </div>
+                    <h4 class="text-center mb-4" id="nombrePerfil">Usuario</h4>
+                    
+                    <div class="file-input-container">
+                        <input type="file" id="fotoPerfil" class="file-input" accept="image/*">
+                        <label for="fotoPerfil" class="file-input-label">
+                            <i class="fas fa-camera"></i> Seleccionar nueva foto
+                        </label>
+                    </div>
+                    
+                    <div class="preview-container">
+                        <img id="previewImage" class="preview-image" alt="Vista previa">
+                        <div id="previewText" style="color: #d8b892; font-size: 0.9rem;">
+                            Vista previa de la nueva imagen
+                        </div>
+                    </div>
+                    
+                    <div class="opciones-perfil">
+                        <div class="opcion-perfil">
+                            <i class="fas fa-user-edit"></i>
+                            <span>Editar Perfil</span>
+                        </div>
+                        <div class="opcion-perfil">
+                            <i class="fas fa-cog"></i>
+                            <span>Configuración</span>
+                        </div>
+                        <div class="opcion-perfil">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Mis Partidas</span>
+                        </div>
+                        <div class="opcion-perfil">
+                            <i class="fas fa-trophy"></i>
+                            <span>Logros</span>
+                        </div>
+                        <div class="opcion-perfil">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Compras</span>
+                        </div>
+                        <div class="opcion-perfil">
+                            <i class="fas fa-headset"></i>
+                            <span>Soporte</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-cerrar-sesion" id="btnCerrarSesion">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade modal-compra" id="compraModal" tabindex="-1" aria-labelledby="compraModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="compraModalLabel">Confirmar Compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <h4 id="productoNombre">Producto</h4>
+                        <div class="precio-destacado" id="productoPrecio">$ 0</div>
+                    </div>
+                    
+                    <div class="info-compra">
+                        <p><strong>Producto:</strong> <span id="detalleProducto">-</span></p>
+                        <p><strong>Descripción:</strong> <span id="detalleDescripcion">-</span></p>
+                        <p><strong>Cantidad:</strong> 1 unidad</p>
+                        <p><strong>Método de entrega:</strong> Instantáneo</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="metodoPago" class="form-label">Método de pago</label>
+                        <select class="form-control" id="metodoPago">
+                            <option value="tarjeta">Tarjeta de crédito/débito</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cripto">Criptomonedas</option>
+                            <option value="transferencia">Transferencia bancaria</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-form w-100" id="confirmarCompraBtn">
+                        <i class="fas fa-shopping-cart"></i> Confirmar Compra
+                    </button>
+                    
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Tu compra estará disponible inmediatamente después del pago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<header class="fade-in">
+    <video autoplay muted loop playsinline style="position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%); z-index: 0;">
+        <source src="https://www.dropbox.com/scl/fi/ahxyi7m310npzdgu8dlvh/videoplayback-k31lo7wq-khhhuq.mp4?rlkey=czzfas0rmdc7d7csvv7cajh1w&st=kti279ll&raw=1" type="video/mp4">
+        Tu navegador no soporta el elemento video.
+    </video>
+    
+    <div class="video-overlay"></div>
+    
+    <div class="container">
+        <img src="https://i.ibb.co/LXBsJr9m/Gemini-Generated-Image-kd3g7dkd3g7dkd3g-removebg-preview.png" class="logo-deadlandz">
+        
+        <i class="fas fa-user-circle user-icon" id="userIconHeader"></i>
+        
+        <div class="btn-reserva-header">
+            <a href="#" class="btn-reserva" id="btnReservar">
+                <i class="fas fa-gamepad"></i>
+                RESERVAR DEAD LAND<span style="color:#ffd09c;">Z</span>
+            </a>
+        </div>
+    </div>
+    <div class="image-menu-overlay">
+        <img src="https://thumbs2.imgbox.com/cc/78/CsV2GXY9_t.jpg" alt="Xbox" class="plataforma-logo">
+        <img src="https://thumbs2.imgbox.com/4a/a0/0Ty9tB13_t.png" alt="Battle.net" class="plataforma-logo">
+        <img src="https://thumbs2.imgbox.com/6e/9d/owrqIyi2_t.png" alt="Steam" class="plataforma-logo">
+        <img src="https://thumbs2.imgbox.com/e7/c0/OHKLgTwf_t.png" alt="PlayStation" class="plataforma-logo">
+    </div>
+</header>
+
+    <section id="historia" class="fade-in"
+        style="padding: 80px 0; background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('imagen/Gemini_Generated_Image_npbtt6npbtt6npbt.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <div class="container d-flex flex-wrap align-items-start gap-5">
+            <div class="caja-historia order-1 order-lg-1" style="max-width: 650px;">
+                <h1 style="font-size: 3.2em; font-weight:300; letter-spacing:-1px; margin-bottom:25px;"> Bienvenido a Dead Landz </h1>
+                <p style="font-size: 0.95em; line-height: 1.6; margin-bottom:20px; color:#dcdcdc;">
+                    Una ciudad entera cayó en cuestión de horas. El brote comenzó como un rumor, una noticia de última hora que nadie tomó en serio. Pero en menos de 48 horas, las calles se llenaron de caos, y lo que una vez fue una metrópolis vibrante se convirtió en una zona de cuarentena.
+                </p>
+                <p style="font-size: 0.95em; line-height: 1.6; margin-bottom:20px; color:#dcdcdc;">
+                    Entre el caos surgen tres sobrevivientes inesperados: Marcus, un exsoldado con un pasado oscuro; Nyx, una estafadora experta en moverse entre las sombras; y Zero, un joven hacker que sabe más de lo que aparenta. Juntos, forman una alianza improbable en un mundo donde la confianza es un lujo que pocos pueden permitirse.
+                </p>
+                <p style="font-size: 0.95em; line-height: 1.6; margin-bottom:20px; color:#dcdcdc;">
+                    Atrapados entre hordas mutadas, facciones armadas que luchan por el control de los recursos, y misteriosas corporaciones con agendas ocultas, nuestros protagonistas deben navegar por un paisaje urbano devastado donde cada esquina esconde una nueva amenaza.
+                </p>
+                <p style="font-size: 0.95em; line-height: 1.6; margin-bottom:20px; color:#dcdcdc;">
+                    Pero el verdadero peligro no son solo los infectados. La infección está evolucionando, creando nuevas formas de vida mutante que desafían toda lógica. Mientras tanto, facciones humanas como los "Purificadores" y los "Renacidos" luchan por imponer su visión del nuevo orden mundial.
+                </p>
+                <p style="font-size: 0.95em; line-height: 1.6; color:#dcdcdc;">
+                    En Dead Landz, cada decisión importa. ¿Confiarás en extraños? ¿Compartirás recursos valiosos? ¿O harás lo que sea necesario para sobrevivir, sin importar el costo moral? El destino de la humanidad pende de un hilo, y tú tienes un papel crucial que desempeñar en esta lucha por la supervivencia.
+                </p>
+            </div>
+            <img src="https://thumbs2.imgbox.com/82/be/6UnUtfx2_t.png" style="width: 520px; border-radius: 10px; object-fit: cover;">
+        </div>
+
+<section id="trailer" class="seccion-video fade-in">
+    <div class="container">
+        <h2 style="text-align:center; font-family:'Capture it'; font-size:3em; margin-bottom:40px; color:#fff;">Tr��iler Oficial</h2>
+        <div class="video-container">
+            <video id="miVideo" controls>
+                <source src="https://www.dropbox.com/scl/fi/8m93lz41buihzb33jn92s/trailer-juego.mp4?rlkey=bcjnk27jzjxav2dvwn1xh6j28&st=h28fuc9u&raw=1" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            <div class="video-overlay">
+  <div class="play-button" id="playButton">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+        </div>
+        <p class="text-center mt-4" style="color:#d8b892; max-width: 600px; margin: 0 auto;">
+            Descubre el mundo post-apocal��ptico de Dead Landz en este tr��iler exclusivo. 
+            Sum��rgete en la acci��n y la supervivencia en un entorno devastado por el caos.
+        </p>
+    </div>
+</section>
+
+    <section id="armamento" class="fade-in"
+        style="padding: 80px 0; background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://thumbs2.imgbox.com/27/03/sb8QnFfp_t.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; color: #fff;">
+        <div class="container">
+            <h2 style="font-family: 'Capture it', sans-serif; font-size:2.8em; margin-bottom:35px; text-align:center;">Armamento de Supervivencia</h2>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 d-flex flex-column justify-content-center">
+                    <p style="line-height:1.7; font-size:1.05em;">
+                        En <strong>Dead Land Z</strong>, tu vida depende del arma que lleves...
+                    </p>
+                    <h4 class="mt-4" style="font-family:'Capture it';">Categorías Principales</h4>
+                    <ul style="line-height:1.8; font-size:1.05em;">
+                        <li><strong>Pistolas:</strong> rápidas, ligeras y con munición abundante.</li>
+                        <li><strong>Subfusiles:</strong> perfectos para zonas cerradas y hordas pequeñas.</li>
+                        <li><strong>Rifles de Asalto:</strong> equilibrio perfecto entre daño y estabilidad.</li>
+                        <li><strong>Escopetas:</strong> destructivas a corta distancia contra mutantes fuertes.</li>
+                        <li><strong>Francotiradores:</strong> esenciales para eliminar amenazas a larga distancia.</li>
+                        <li><strong>Explosivos:</strong> granadas, minas y cargas improvisadas.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-start justify-content-lg-end align-items-center">
+                    <img src="https://thumbs2.imgbox.com/bb/6f/hSb0Z6iH_t.png"
+                        style="width: 520px; border-radius: 10px; object-fit: cover; margin-left:20px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="personajes" class="fade-in" style="padding: 90px 0; background: #0a0a0a; color: #fff;">
+        <div class="container">
+            <h2 style="text-align:center; font-family:'Capture it'; font-size:3em; margin-bottom:40px;">Personajes Principales</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="fade-in" style="background:rgba(255,255,255,0.05); border-radius:12px; padding:20px;">
+                        <img src="https://thumbs2.imgbox.com/92/9a/MdpdfXxA_t.jpg" style="width:100%; border-radius:10px;">
+                        <h3 style="font-family:'Capture it'; margin-top:15px;">Marcus Hale</h3>
+                        <p style="color:#dcdcdc;">Exsoldado marcado por errores del pasado...</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="fade-in" style="background:rgba(255,255,255,0.05); border-radius:12px; padding:20px;">
+                        <img src="https://thumbs2.imgbox.com/4d/0f/LatDjTEW_t.jpg" style="width:100%; border-radius:10px;">
+                        <h3 style="font-family:'Capture it'; margin-top:15px;">Nyx Marlowe</h3>
+                        <p style="color:#dcdcdc;">Estafadora experta en infiltración...</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="fade-in" style="background:rgba(255,255,255,0.05); border-radius:12px; padding:20px;">
+                        <img src="https://thumbs2.imgbox.com/0b/12/wlVoz41b_t.jpg" style="width:100%; border-radius:10px;">
+                        <h3 style="font-family:'Capture it'; margin-top:15px;">Zero</h3>
+                        <p style="color:#dcdcdc;">Joven hacker callejero...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tienda" class="fade-in" style="padding: 90px 0; background: #0d0d0d; color: #fff;">
+        <div class="container">
+            <h2 style="text-align:center; font-family:'Capture it'; font-size:3em; margin-bottom:50px;">Tienda de Supervivencia</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="fade-in" style="background:rgba(255,255,255,0.05); border-radius:12px; padding:20px;">
+                        <img src="https://thumbs2.imgbox.com/09/c6/zt7tk0Vn_t.png"
+                            style="width:100%; border-radius:10px;">
+                        <h3 style="font-family:'Capture it'; margin-top:15px;">Kit de Supervivencia</h3>
+                        <p style="color:#dcdcdc;">Incluye vendas, comida enlatada, mapa y luz química.</p>
+                        <h4 style="color:#fff; margin-top:10px;">$ 1,200</h4>
+                        <button class="btn-compra btn-compra-bloqueado" data-producto="Kit de Supervivencia" data-descripcion="Incluye vendas, comida enlatada, mapa y luz química" data-precio="$ 1,200">
+                            Iniciar Sesión para Comprar
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="fade-in" style="background:rgba(255,255,255,0.05); border-radius:12px; padding:20px;">
+                        <img src="https://thumbs2.imgbox.com/bb/df/rWjH3pTY_t.png"
+                            style="width:100%; border-radius:10px;">
+                        <h3 style="font-family:'Capture it'; margin-top:15px;">Bate con Púas</h3>
+                        <p style="color:#dcdcdc;">Hecho a mano, ideal para mutantes cuerpo a cuerpo.</p>
+                        <h4 style="color:#fff; margin-top:10px;">$ 850</h4>
+                        <button class="btn-compra btn-compra-bloqueado" data-producto="Bate con Púas" data-descripcion="Hecho a mano, ideal para mutantes cuerpo a cuerpo" data-precio="$ 850">
+                            Iniciar Sesión para Comprar
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="fade-in" style="background:rgba(255,255,255,0.05); border-radius:12px; padding:20px;">
+                        <img src="https://thumbs2.imgbox.com/2f/4c/zb1tJdmH_t.jpg"
+                            style="width:100%; border-radius:10px;">
+                        <h3 style="font-family:'Capture it'; margin-top:15px;">Rifle M4 Modificado</h3>
+                        <p style="color:#dcdcdc;">Preciso y estable. Perfecto para zonas infestadas.</p>
+                        <h4 style="color:#fff; margin-top:10px;">$ 3,600</h4>
+                        <button class="btn-compra btn-compra-bloqueado" data-producto="Rifle M4 Modificado" data-descripcion="Preciso y estable. Perfecto para zonas infestadas" data-precio="$ 3,600">
+                            Iniciar Sesión para Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mapa" class="fade-in" style="padding: 90px 0; background: #0a0a0a; color: #fff;">
+        <div class="container">
+            <h2 style="text-align:center; font-family:'Capture it'; font-size:3em; margin-bottom:40px;">Mapa de Dead Landz</h2>
+            <p style="text-align:center; max-width:800px; margin:0 auto 40px auto; color:#dcdcdc; font-size:1em;">
+                El mundo infectado está casi todo tomado por muertos andantes. ¿Puedes sobrevivir?
+            </p>
+            <div style="width:100%; display:flex; justify-content:center;">
+                <img src="https://thumbs2.imgbox.com/ba/0b/r6FtVTmV_t.png"
+                    style="width:90%; max-width:900px; border-radius:12px; border:2px solid rgba(255,255,255,0.1); box-shadow:0 0 25px rgba(0,0,0,0.6); object-fit:cover;">
+            </div>
+        </div>
+    </section>
+
+    <section id="visuales" class="seccion-visuales fade-in">
+        <div class="container">
+            <h2 style="text-align:center; font-family:'Capture it'; font-size:3em; margin-bottom:40px;">Visuales del Juego</h2>
+            <p style="text-align:center; max-width:800px; margin:0 auto 40px auto; color:#dcdcdc; font-size:1em;">
+                Explora el impresionante mundo visual de Dead Landz. Desde paisajes desolados hasta intensos momentos de acción.
+            </p>
+            
+            <div class="galeria-visuales">
+                <div class="item-visual">
+                    <img src="https://thumbs2.imgbox.com/29/2a/fKi5Hte5_t.png" alt="Entorno post-apocalíptico">
+                    <div class="info-visual">
+                        <h4>Ciudad Devastada</h4>
+                        <p>Explora las ruinas de una metrópolis una vez vibrante, ahora consumida por el caos y la desolación.</p>
+                    </div>
+                </div>
+                
+                <div class="item-visual">
+                    <img src="https://thumbs2.imgbox.com/6e/98/MSFHMJQF_t.jpg" alt="Fronteras Congeladas">
+                    <div class="info-visual">
+                        <h4>Fronteras Congeladas</h4>
+<p>En las tierras cubiertas de nieve, cada paso es un riesgo. El frío extremo ralentiza tus movimientos, mientras los infectados se ocultan entre la neblina blanca.</p>
+
+                    </div>
+                </div>
+                
+                <div class="item-visual">
+                    <img src="https://thumbs2.imgbox.com/a3/ae/p5wBLdcM_t.png" alt="Entorno natural">
+                    <div class="info-visual">
+                        <h4>Naturaleza Reclamada</h4>
+                        <p>Bosques y campos donde la naturaleza ha comenzado a reclamar lo que una vez fue civilización.</p>
+                    </div>
+                </div>
+                
+                <div class="item-visual">
+                    <img src="https://thumbs2.imgbox.com/e2/2a/SALNbZSn_t.jpg" alt="Base de operaciones">
+                    <div class="info-visual">
+                        <h4>Refugio Seguro</h4>
+                        <p>Tu base de operaciones, un lugar donde planificar tu próxima misión y mejorar tu equipo.</p>
+                    </div>
+                </div>
+                
+                <div class="item-visual">
+                    <img src="https://thumbs2.imgbox.com/88/13/DxjcuShB_t.jpg" alt="Noche en Dead Landz">
+                    <div class="info-visual">
+                        <h4>Noches Peligrosas</h4>
+                        <p>Cuando cae la noche, los peligros se multiplican. La oscuridad oculta amenazas mortales.</p>
+                    </div>
+                </div>
+                
+                <div class="item-visual">
+                    <img src="https://thumbs2.imgbox.com/fe/dd/EWqQl7Ng_t.png" alt="Arsenal del juego">
+                    <div class="info-visual">
+                        <h4>Arsenal Letal</h4>
+                        <p>Desde armas improvisadas hasta equipo militar de alta gama, elige tu herramienta de supervivencia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="footer-gamer" class="fade-in" style="background:#1a1a1a; color:#fff; padding:60px 0; border-top:5px solid #ff4d4d;">
+        <div class="container text-center">
+            <h2 style="font-family:'Capture it'; font-size:2.5em; margin-bottom:30px; color:#ff4d4d;">Dead Landz Universe</h2>
+            <div class="plataforma-container">
+                <div class="plataforma-item">
+                    <img src="https://thumbs2.imgbox.com/cc/78/CsV2GXY9_t.jpg" alt="Xbox" class="plataforma-imagen">
+                    <span class="plataforma-nombre">XBOX</span>
+                </div>
+                <div class="plataforma-item">
+                    <img src="https://thumbs2.imgbox.com/e7/c0/OHKLgTwf_t.png" alt="PlayStation" class="plataforma-imagen">
+                    <span class="plataforma-nombre">PLAYSTATION</span>
+                </div>
+                <div class="plataforma-item">
+                    <img src="https://thumbs2.imgbox.com/6e/9d/owrqIyi2_t.png" alt="Steam" class="plataforma-imagen">
+                    <span class="plataforma-nombre">STEAM</span>
+                </div>
+                <div class="plataforma-item">
+                    <img src="https://thumbs2.imgbox.com/4a/a0/0Ty9tB13_t.png" alt="Battle.net" class="plataforma-imagen">
+                    <span class="plataforma-nombre">BATTLE.NET</span>
+                </div>
+            </div>
+
+            <p style="font-size:0.9em; color:#ccc; margin-top: 30px;">© 2025 Dead Landz. Todos los derechos reservados.</p>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sections = document.querySelectorAll("section, header");
+            const navLinks = document.querySelectorAll(".nav-link");
+            let usuarioLogueado = false;
+            let nombreUsuario = '';
+            let fotoPerfil = null;
+            let usuariosRegistrados = JSON.parse(localStorage.getItem('deadlandzUsuarios')) || {};
+            const btnUsuario = document.getElementById('btnUsuario');
+            const nombreUsuarioSpan = document.getElementById('nombreUsuario');
+            const userIconHeader = document.getElementById('userIconHeader');
+            const btnCerrarSesion = document.getElementById('btnCerrarSesion');
+            const nombrePerfil = document.getElementById('nombrePerfil');
+            const avatarContainer = document.getElementById('avatarContainer');
+            const avatarDefault = document.getElementById('avatarDefault');
+            const avatarImage = document.getElementById('avatarImage');
+            const fotoPerfilInput = document.getElementById('fotoPerfil');
+            const previewImage = document.getElementById('previewImage');
+            const previewText = document.getElementById('previewText');
+            const miVideo = document.getElementById('miVideo');
+            const playButton = document.getElementById('playButton');
+            const btnReservar = document.getElementById('btnReservar');
+            let productoActual = null;
+
+            function activateLink() {
+                let index = sections.length;
+                while (--index && window.scrollY + 150 < sections[index].offsetTop) { }
+                navLinks.forEach(link => link.classList.remove("active"));
+                if (navLinks[index]) navLinks[index].classList.add("active");
+            }
+
+            activateLink();
+            window.addEventListener("scroll", activateLink);
+
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOptions = { threshold: 0.1 };
+            const appearOnScroll = new IntersectionObserver(function (entries, appearOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => appearOnScroll.observe(fader));
+
+            function reservarJuego() {
+                alert("¡Reserva activada! Prepárate�?los muertos ya huelen tu presencia.");
+                btnReservar.style.background = "linear-gradient(45deg, #27ae60, #2ecc71)";
+                btnReservar.innerHTML = '<i class="fas fa-check"></i> RESERVA CONFIRMADA';
+                setTimeout(() => {
+                    btnReservar.style.background = "linear-gradient(45deg, #c0392b, #e74c3c)";
+                    btnReservar.innerHTML = '<i class="fas fa-gamepad"></i> RESERVAR DEAD LAND<span style="color:#ffd09c;">Z</span>';
+                }, 3000);
+            }
+
+            btnReservar.addEventListener('click', function(e) {
+                e.preventDefault();
+                reservarJuego();
+            });
+
+            const toggleForm = document.getElementById('toggleForm');
+            const toggleText = document.getElementById('toggleText');
+            const registerFields = document.getElementById('registerFields');
+            const loginFields = document.getElementById('loginFields');
+            const submitBtn = document.getElementById('submitBtn');
+            const authForm = document.getElementById('authForm');
+            const btnCrearCuenta = document.getElementById('btnCrearCuenta');
+            const btnIniciarSesion = document.getElementById('btnIniciarSesion');
+
+            function guardarUsuarios() {
+                localStorage.setItem('deadlandzUsuarios', JSON.stringify(usuariosRegistrados));
+            }
+
+            function iniciarSesion(usuario) {
+                usuarioLogueado = true;
+                nombreUsuario = usuario;
+                nombreUsuarioSpan.textContent = usuario;
+                nombrePerfil.textContent = usuario;
+                const usuarioData = usuariosRegistrados[usuario];
+                if (usuarioData && usuarioData.fotoPerfil) {
+                    actualizarAvatar(usuarioData.fotoPerfil);
+                } else {
+                    avatarDefault.style.display = 'flex';
+                    avatarImage.style.display = 'none';
+                }
+                document.querySelectorAll('.btn-compra').forEach(btn => {
+                    btn.classList.remove('btn-compra-bloqueado');
+                    btn.textContent = 'Comprar Ahora';
+                });
+                const modalRegistro = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                if (modalRegistro) modalRegistro.hide();
+                alert(`¡Bienvenido de nuevo, ${usuario}!`);
+            }
+
+            function cerrarSesion() {
+                usuarioLogueado = false;
+                nombreUsuario = '';
+                nombreUsuarioSpan.textContent = 'Iniciar Sesión';
+                fotoPerfil = null;
+                avatarDefault.style.display = 'flex';
+                avatarImage.style.display = 'none';
+                document.querySelectorAll('.btn-compra').forEach(btn => {
+                    btn.classList.add('btn-compra-bloqueado');
+                    btn.textContent = 'Iniciar Sesión para Comprar';
+                });
+                const modalPerfil = bootstrap.Modal.getInstance(document.getElementById('perfilModal'));
+                if (modalPerfil) modalPerfil.hide();
+                alert('Has cerrado sesión correctamente.');
+            }
+
+            function actualizarAvatar(imageSrc) {
+                avatarDefault.style.display = 'none';
+                avatarImage.style.display = 'block';
+                avatarImage.src = imageSrc;
+                fotoPerfil = imageSrc;
+                if (usuarioLogueado && usuariosRegistrados[nombreUsuario]) {
+                    usuariosRegistrados[nombreUsuario].fotoPerfil = imageSrc;
+                    guardarUsuarios();
+                }
+            }
+
+            function procesarCompra(producto) {
+                if (!usuarioLogueado) {
+                    alert('Debes iniciar sesión para realizar una compra.');
+                    const modalRegistro = new bootstrap.Modal(document.getElementById('registerModal'));
+                    modalRegistro.show();
+                    return;
+                }
+                productoActual = producto;
+                document.getElementById('productoNombre').textContent = producto.nombre;
+                document.getElementById('productoPrecio').textContent = producto.precio;
+                document.getElementById('detalleProducto').textContent = producto.nombre;
+                document.getElementById('detalleDescripcion').textContent = producto.descripcion;
+                const modalCompra = new bootstrap.Modal(document.getElementById('compraModal'));
+                modalCompra.show();
+            }
+
+            function confirmarCompra() {
+                if (!productoActual) return;
+                const metodoPago = document.getElementById('metodoPago').value;
+                const metodoPagoTexto = {
+                    'tarjeta': 'Tarjeta de crédito/débito',
+                    'paypal': 'PayPal',
+                    'cripto': 'Criptomonedas',
+                    'transferencia': 'Transferencia bancaria'
+                }[metodoPago];
+                setTimeout(() => {
+                    const modalCompra = bootstrap.Modal.getInstance(document.getElementById('compraModal'));
+                    if (modalCompra) modalCompra.hide();
+                    alert(`¡Compra exitosa!\n\nProducto: ${productoActual.nombre}\nPrecio: ${productoActual.precio}\nMétodo de pago: ${metodoPagoTexto}\n\nTu producto estará disponible en tu inventario.`);
+                    productoActual = null;
+                }, 1500);
+            }
+
+            btnUsuario.addEventListener('click', function() {
+                if (usuarioLogueado) {
+                    const modalPerfil = new bootstrap.Modal(document.getElementById('perfilModal'));
+                    modalPerfil.show();
+                } else {
+                    const modalRegistro = new bootstrap.Modal(document.getElementById('registerModal'));
+                    modalRegistro.show();
+                }
+            });
+
+            userIconHeader.addEventListener('click', function() {
+                if (usuarioLogueado) {
+                    const modalPerfil = new bootstrap.Modal(document.getElementById('perfilModal'));
+                    modalPerfil.show();
+                } else {
+                    const modalRegistro = new bootstrap.Modal(document.getElementById('registerModal'));
+                    modalRegistro.show();
+                }
+            });
+
+            btnCerrarSesion.addEventListener('click', function() {
+                cerrarSesion();
+            });
+
+            avatarContainer.addEventListener('click', function() {
+                if (usuarioLogueado) {
+                    fotoPerfilInput.click();
+                }
+            });
+
+            fotoPerfilInput.addEventListener('change', function(e) {
+                if (!usuarioLogueado) return;
+                const file = e.target.files[0];
+                if (file) {
+                    if (!file.type.match('image.*')) {
+                        alert('Por favor, selecciona una imagen válida (JPEG, PNG, GIF, etc.)');
+                        return;
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('La imagen es demasiado grande. Por favor, selecciona una imagen menor a 5MB.');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        previewImage.style.display = 'block';
+                        previewText.style.display = 'block';
+                        actualizarAvatar(e.target.result);
+                        alert('¡Foto de perfil actualizada correctamente!');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            document.querySelectorAll('.btn-compra').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (usuarioLogueado) {
+                        const producto = {
+                            nombre: this.getAttribute('data-producto'),
+                            descripcion: this.getAttribute('data-descripcion'),
+                            precio: this.getAttribute('data-precio')
+                        };
+                        procesarCompra(producto);
+                    } else {
+                        const modalRegistro = new bootstrap.Modal(document.getElementById('registerModal'));
+                        modalRegistro.show();
+                    }
+                });
+            });
+
+            document.getElementById('confirmarCompraBtn').addEventListener('click', function() {
+                confirmarCompra();
+            });
+
+            btnCrearCuenta.addEventListener('click', function() {
+                toggleForm.checked = false;
+                registerFields.style.display = 'block';
+                loginFields.style.display = 'none';
+                toggleText.textContent = '¿Ya tienes cuenta? Inicia sesión';
+                submitBtn.textContent = 'Crear cuenta';
+            });
+
+            btnIniciarSesion.addEventListener('click', function() {
+                toggleForm.checked = true;
+                registerFields.style.display = 'none';
+                loginFields.style.display = 'block';
+                toggleText.textContent = '¿No tienes cuenta? Crear cuenta';
+                submitBtn.textContent = 'Iniciar sesión';
+            });
+
+            toggleForm.addEventListener('change', function() {
+                if (this.checked) {
+                    registerFields.style.display = 'none';
+                    loginFields.style.display = 'block';
+                    toggleText.textContent = '¿No tienes cuenta? Crear cuenta';
+                    submitBtn.textContent = 'Iniciar sesión';
+                } else {
+                    registerFields.style.display = 'block';
+                    loginFields.style.display = 'none';
+                    toggleText.textContent = '¿Ya tienes cuenta? Inicia sesión';
+                    submitBtn.textContent = 'Crear cuenta';
+                }
+            });
+
+            authForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (toggleForm.checked) {
+                    const username = document.getElementById('loginUsername').value;
+                    const password = document.getElementById('loginPassword').value;
+                    if (usuariosRegistrados[username] && usuariosRegistrados[username].password === password) {
+                        iniciarSesion(username);
+                    } else {
+                        alert('Nombre de usuario o contraseña incorrectos');
+                    }
+                } else {
+                    const username = document.getElementById('username').value;
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+                    if (password !== confirmPassword) {
+                        alert('Las contraseñas no coinciden');
+                        return;
+                    }
+                    if (password.length < 8) {
+                        alert('La contraseña debe tener al menos 8 caracteres');
+                        return;
+                    }
+                    if (usuariosRegistrados[username]) {
+                        alert('Este nombre de usuario ya está en uso');
+                        return;
+                    }
+                    usuariosRegistrados[username] = {
+                        email: email,
+                        password: password,
+                        fechaRegistro: new Date().toISOString()
+                    };
+                    guardarUsuarios();
+                    iniciarSesion(username);
+                }
+            });
+
+            playButton.addEventListener('click', function() {
+                if (miVideo.paused) {
+                    miVideo.play();
+                    playButton.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    miVideo.pause();
+                    playButton.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+
+            miVideo.addEventListener('play', function() {
+                playButton.innerHTML = '<i class="fas fa-pause"></i>';
+            });
+
+            miVideo.addEventListener('pause', function() {
+                playButton.innerHTML = '<i class="fas fa-play"></i>';
+            });
+
+            const usuarioGuardado = localStorage.getItem('deadlandzUsuarioActual');
+            if (usuarioGuardado && usuariosRegistrados[usuarioGuardado]) {
+                iniciarSesion(usuarioGuardado);
+            }
+        });
+    </script>
+</body>
+
+</html>
